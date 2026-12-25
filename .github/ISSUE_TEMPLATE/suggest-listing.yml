@@ -1,0 +1,28 @@
+name: Suggest a listing or report an error
+description: Add an economics opportunity or correct an existing one
+title: "Listing: "
+body:
+  - type: markdown
+    attributes:
+      value: This form is public. Please do not include personal details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options: [New listing, Correction]
+    validations: {required: true}
+  - type: input
+    id: link
+    attributes: {label: Official link}
+    validations: {required: true}
+  - type: input
+    id: closes
+    attributes: {label: Closing date, description: Leave blank if not stated}
+  - type: dropdown
+    id: rights
+    attributes:
+      label: Can non-citizens apply?
+      options: [Not sure, "Yes", "No"]
+  - type: textarea
+    id: notes
+    attributes: {label: Details or correction}

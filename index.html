@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Econ opportunities Australia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#9b1c2e;--ink:#1a1a1a;--soft:#555;--line:#cfcfcf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Public Sans",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding:0 20px}section{padding:36px 0 8px}
+h2{font-size:26px;line-height:1.2;margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--red)}h3{font-size:18px;margin:26px 0 6px}
+p,ul,ol{max-width:72ch;margin:0 0 12px}li{margin-bottom:5px}ul,ol{padding-left:22px}a{color:var(--red)}.soft{color:var(--soft)}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}th{font-size:14px;border-bottom:1px solid var(--ink)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #767676;border-radius:0;min-height:44px;padding:8px 10px;width:100%}
+button{width:auto;cursor:pointer}button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><meta name="description" content="Economics internships, research roles, PhD places, scholarships, conferences and grants. Australia first.">
+<style>.public #add,.public .own{display:none}body:not(.public) #suggest{display:none}</style></head><body>
+<style>header{background:var(--red);color:#fff;padding:30px 0 26px}h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 8px}header p{margin:0}nav{border-bottom:1px solid var(--line)}nav .in{display:flex;flex-wrap:wrap;gap:0 26px}nav a{padding:11px 0;color:var(--ink);font-weight:600}</style>
+<header><div class="in"><h1>Econ opportunities Australia</h1><p>Internships, research roles, PhD places, fellowships, conferences and grants in economics. Australia first, with other countries added over time.</p></div></header>
+<nav aria-label="Sections"><div class="in"><a href="#listings">Listings</a><a href="#dates">Closing dates</a><a href="#apply">How to apply</a><a href="#sources">Sources</a></div></nav>
+<main class="in">
+<style>
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}label{font-size:14px;font-weight:600}
+#list td:first-child{width:19%}#list td:nth-child(3){width:19%}#list td:nth-child(4){width:92px}#list b{font-size:17px}.soon{color:var(--red);font-weight:700}
+.t{border:0;padding:0 0 0;min-height:32px;color:var(--red);text-decoration:underline;display:block;background:none}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:14px 0}.w{grid-column:1/-1}summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--red)}
+</style>
+<section id="listings"><h2>Listings</h2>
+<div class="f">
+<label>Search<input id="q" type="search"></label>
+<label>Country<select id="co"><option value="au">Australia</option><option value="">All countries</option><option value="os">All outside Australia</option><option>Netherlands</option><option>Singapore</option><option>Switzerland</option><option>United Kingdom</option><option>United States</option></select></label>
+<label>Type<select id="ty"><option value="">All types</option></select></label>
+<label>Who can apply<select id="wh"><option value="">Any</option><option value="yes">Open to non-citizens</option><option value="check">Not confirmed</option><option value="no">Citizens or PR only</option></select></label>
+<label>Status<select id="sh"><option value="live">Open and upcoming</option><option value="star">Starred</option><option value="all">All, including closed</option></select></label>
+</div>
+<p id="msg" class="soft" role="status">Loading listings.</p>
+<table class="stack" id="list" hidden><thead><tr><th>Closing date</th><th>Position</th><th>Who can apply</th><th>Manage</th></tr></thead><tbody id="rows"></tbody></table>
+<details id="add"><summary>Add a listing</summary><form id="form"><input type="hidden" id="eid">
+<label>Title<input id="title" required maxlength="140"></label><label>Organisation<input id="org" required maxlength="100"></label>
+<label>Type<select id="type"></select></label><label>Country<input id="country" required maxlength="50" value="Australia"></label><label>City<input id="city" maxlength="60"></label>
+<label>Opens<input id="opens" type="date"></label><label>Closes<input id="closes" type="date"></label>
+<label>If no closing date<select id="state"><option value="watch">Not confirmed</option><option value="open">Listed as open</option><option value="closed">Closed</option></select></label>
+<label>Non-citizens can apply<select id="intl"><option value="check">Not confirmed</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Pay or stipend<input id="pay" maxlength="120"></label><label>Official link<input id="url" type="url" required placeholder="https://"></label>
+<label>Last checked on official page<input id="checked" type="date"></label>
+<label class="w">Notes<textarea id="note" rows="3" maxlength="600"></textarea></label>
+<div class="w"><button class="main" id="save">Save listing</button> <button type="button" id="cancel">Clear</button></div></form></details>
+<p id="suggest"><a href="https://github.com/uswah/econ-opportunities/issues/new?template=suggest-listing.yml">Suggest a listing or report an error</a> (needs a free GitHub account)</p></section>
+<style>.mo{display:flex;margin-left:min(42%,330px);font-size:13px;color:var(--soft)}.mo span{flex:1;overflow:hidden}.tr{display:grid;grid-template-columns:min(42%,330px) minmax(0,1fr);align-items:center;font-size:15px;line-height:1.3;border-top:1px solid var(--line);padding:8px 0}.tr>span{padding-right:12px}.tr div{position:relative;height:12px;background:#eee}.tr i{position:absolute;height:12px;background:var(--red);min-width:4px}</style>
+<section id="dates"><h2>Closing dates</h2><p class="soft">Each bar runs from today, or the opening date, to the closing date.</p><div id="tl"></div></section>
+
+<section id="apply"><h2>How to apply</h2>
+<p>Read the selection criteria first, then show evidence for each one. The official advert always overrides this guide.</p>
+<h3>Check that you qualify</h3>
+<ol>
+<li><strong>Work rights.</strong> "Must be an Australian citizen" cannot be negotiated. "Permission to work in Australia" may include student visas, so ask.</li>
+<li><strong>Hours.</strong> Student visa holders can generally work up to 48 hours a fortnight during session. The cap does not apply once a research master's or PhD has started. Check your own conditions in VEVO. (<a href="https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500.html">Study Australia</a>)</li>
+<li><strong>Essential and desirable criteria.</strong> You need evidence for every essential one. Missing a desirable one is not a reason to skip the application.</li>
+<li><strong>If something is unclear.</strong> Send the contact person one short email with one specific question.</li>
+</ol>
+<h3>What each type asks for</h3>
+<table class="stack"><thead><tr><th>Type</th><th>Usual documents</th><th>How to meet the requirement</th></tr></thead><tbody>
+<tr><td><strong>Government internship or graduate role</strong></td><td>Resume, transcript, short pitch or answers to criteria</td><td>Give one real example per criterion. Use the STAR structure below.</td></tr>
+<tr><td><strong>Predoc or research assistant</strong></td><td>CV, cover letter, transcript, referees, often a coding or writing sample</td><td>Show clean, commented code in Stata, R or Python. Practise a timed data task. <a href="https://predoc.org/how-to-prepare">PREDOC has practice tasks</a>. Some programs accept a <a href="https://tobin.yale.edu/programs/pre-doctoral-fellows-program/apply">GitHub link as the code sample</a>.</td></tr>
+<tr><td><strong>PhD in Australia</strong></td><td>Transcripts, CV, research proposal, referees, English test if required</td><td>Show research training through a thesis or research project. Contact possible supervisors early. Requirements differ by school.</td></tr>
+<tr><td><strong>Scholarship or fellowship</strong></td><td>Often assessed with admission, sometimes a separate statement</td><td>Check whether the scholarship round closes before the admission round. Answer the fund's stated purpose directly.</td></tr>
+<tr><td><strong>Conference</strong></td><td>Abstract, often a full paper, sometimes a short bio</td><td>State the question, data, method and main finding in the abstract. Ask about student fees and travel support before you register. You can usually attend without presenting.</td></tr>
+<tr><td><strong>Grant</strong></td><td>Short proposal, budget, timeline, CV, supervisor support</td><td>Match the fund's purpose. Cost each item with a source. Check whether your university must submit or hold the money, and whether you need ethics approval.</td></tr>
+</tbody></table>
+<p><strong>Example: ANU Crawford.</strong> A master's degree used for entry must include a research component. You send an expression of interest to two possible supervisors, with a preliminary proposal of up to 8 pages. (<a href="https://crawford.anu.edu.au/phd-programs">PhD programs</a>) The economics stream lists a weighted average of at least 75. (<a href="https://crawford.anu.edu.au/phd-economics">PhD in economics</a>)</p>
+<h3>CV format</h3>
+<table class="stack"><thead><tr><th></th><th>Resume for jobs and internships</th><th>Academic CV for PhD and research</th></tr></thead><tbody>
+<tr><td><strong>Length</strong></td><td data-l="Resume">1 to 3 pages. Two is a safe target.</td><td data-l="Academic CV">Can be longer. Two pages is common for predocs.</td></tr>
+<tr><td><strong>Order</strong></td><td data-l="Resume">Contact, short profile, education, experience, skills, referees</td><td data-l="Academic CV">Contact, research interests, education and thesis, research experience, papers, technical skills, teaching, awards, referees</td></tr>
+<tr><td><strong>Emphasis</strong></td><td data-l="Resume">Results that match the advert</td><td data-l="Academic CV">Research question, data, method and your own part in it</td></tr>
+</tbody></table>
+<ul>
+<li>Leave out your photo, date of birth, gender, marital status and religion. (<a href="https://students.mq.edu.au/careers/applying/resumes-cvs">Macquarie University</a>)</li>
+<li>International applicants may state their visa status and work rights. Nationality is not needed. (<a href="https://sydney.edu.au/careers/students/applying-for-jobs/how-to-write-a-resume/resume-template.html">University of Sydney</a>)</li>
+<li>Use one column, one plain font at 10.5 to 12 point, and the most recent item first. Send a PDF unless asked for Word.</li>
+<li>Outside Australia, follow the local convention or the advert's template.</li>
+</ul>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Public Sans",Arial,sans-serif;border:1px solid var(--line);padding:18px;margin:0 0 10px}</style>
+<h3>CV outline to copy</h3>
+<pre id="cv">FULL NAME
+City | Email | Phone | LinkedIn or GitHub | Work rights (if relevant)
+
+RESEARCH INTERESTS (academic CV) or PROFILE (resume)
+Two lines: your field, your strongest skill, what you are applying for.
+
+EDUCATION
+Degree, University, Month Year to Month Year
+Grade average. Thesis title or main research project. Relevant courses.
+
+RESEARCH EXPERIENCE
+Role, Organisation, Month Year to Month Year
+- Question studied, data used and method applied.
+- What you did yourself, and the result.
+
+WORK EXPERIENCE
+Role, Organisation, Month Year to Month Year
+- Action verb + task + result, with a number where you have one.
+
+PAPERS AND PROJECTS
+Title, status (draft, submitted, published), link.
+
+SKILLS
+Software: name and level. Methods: those you have used. Languages: name and level.
+
+REFEREES
+Name, position, relationship to you, email. Ask before listing them.</pre>
+<button type="button" id="copy">Copy outline</button>
+<h3>Answering selection criteria</h3>
+<p>The Australian Public Service Commission suggests the STAR model: situation, task, action, result. (<a href="https://www.apsc.gov.au/working-aps/joining-aps/cracking-code/3-applying-aps-job-cracking-code">APSC guide</a>) Spend most of the words on what you did.</p>
+<table class="stack"><thead><tr><th>Part</th><th>Sample answer for "strong data analysis skills" (invented example)</th></tr></thead><tbody>
+<tr><td><strong>Situation</strong></td><td>My course project used a household survey with three waves.</td></tr>
+<tr><td><strong>Task</strong></td><td>I had to build one consistent panel and estimate a program's effect.</td></tr>
+<tr><td><strong>Action</strong></td><td>I wrote Stata scripts to merge the waves, checked unmatched households, and ran a fixed effects model.</td></tr>
+<tr><td><strong>Result</strong></td><td>The scripts reproduced every table in one run, and I explained the limits of the estimate in the report.</td></tr>
+</tbody></table>
+<h3>Rules of thumb</h3>
+<p class="soft">Practical guidance, not official requirements.</p>
+<table class="stack"><thead><tr><th>Before the deadline</th><th>Do this</th></tr></thead><tbody>
+<tr><td><strong>3 to 6 months</strong></td><td>For a PhD, read supervisors' recent papers and send a short, specific email. Book any English test.</td></tr>
+<tr><td><strong>4 to 6 weeks</strong></td><td>Ask referees. Send them the advert, your CV and the deadline.</td></tr>
+<tr><td><strong>2 weeks</strong></td><td>Finish the tailored CV and a one-page cover letter. Ask someone to read both.</td></tr>
+<tr><td><strong>2 days</strong></td><td>Submit. Confirm the closing time zone and save a copy.</td></tr>
+</tbody></table>
+<ul>
+<li>Use the advert's own terms where they are true for you.</li>
+<li>Open the cover letter with the role and your best matching evidence, not your life story.</li>
+<li>Choose referees who know your work well over those with a famous name.</li>
+<li>State your exact part in group work. Never claim a skill you could not be tested on.</li>
+<li>Five tailored applications are usually better than twenty general ones.</li>
+</ul></section>
+<section id="sources"><h2>Sources</h2><p class="soft">Sites to search for new listings.</p><table class="stack"><thead><tr><th>Site</th><th>Useful for</th><th>Limits</th></tr></thead><tbody id="src"></tbody></table></section>
+</main>
+<footer class="in soft" style="padding-block:24px 40px;font-size:14px">Independent project, not run by any organisation listed. Confirm every date and rule on the official page. Guide checked 25 December 2026.</footer>
+<script src="listings.js"></script>
+<script src="local.js"></script>
+<script>{
+const $=i=>document.getElementById(i),T=['Internship','Predoc or RA','PhD place','Scholarship','Graduate role','Postdoc','Conference','Grant'],F=['title','org','type','country','city','opens','closes','state','intl','pay','url','checked','note'];
+for(const t of T){$('ty').add(new Option(t,t));$('type').add(new Option(t,t))}
+const S=[['Economic Society of Australia','https://esacentral.org.au/content/1836/careers-resources-for-economists','Economist jobs and an internship list','PhD funding is spread across branch sites'],
+['EconLaunch','https://econ-careers-portal.utopian-opera.workers.dev/','About 109 jobs, fellowships and grants worldwide','Operator not named, no conferences seen'],
+['Australasian Development Economics Association','https://ausdevea.org/','Development economics workshops and training','Development economics only'],
+['CEPR calls for papers','https://cepr.org/events/open-calls-papers','Economics conferences in Europe','Few student-only events'],
+['EconJobMarket, Australia','https://econjobmarket.org/positions?iso2=AU','University and central bank research posts','All five seen in December 2026 needed a doctorate'],
+['jobs.ac.uk, Australia','https://www.jobs.ac.uk/categories/academic-jobs-australia/1','Some funded PhDs, email alerts','Few economics posts'],
+['ScholarshipDb','https://scholarshipdb.net/phd-economics-scholarships-in-Australia','Large feed of PhD posts','Loose matches and repeats'],
+['GradConnection','https://au.gradconnection.com/internships/economics/new-south-wales/','Internships, marks those accepting international students','Little research work'],
+['PREDOC','https://www.predoc.org/opportunities','About 180 predoc roles, mainly United States','No Australian roles found'],
+['NBER outside roles','https://www.nber.org/career-resources/research-assistant-positions-not-nber','Research assistant roles','Mainly United States'],
+['INOMICS','https://inomics.com/tag/Melbourne','Economics only, worldwide','Few Australian results']];
+for(const s of S){const r=$('src').insertRow(),a=document.createElement('a');a.href=s[1];a.textContent=s[0];r.insertCell().append(a);r.insertCell().textContent=s[2];const c=r.insertCell();c.textContent=s[3];c.dataset.l='Limits'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cv').textContent);$('copy').textContent='Copied'}catch{const g=getSelection();g.selectAllChildren($('cv'));$('copy').textContent='Selected, now copy it'}};
+let db=null,rows=[],stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem('stars')||'[]'))}catch{}
+const D=new Date(),pad=n=>String(n).padStart(2,'0'),today=`${D.getFullYear()}-${pad(D.getMonth()+1)}-${pad(D.getDate())}`;
+const ok=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),dt=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},nice=s=>dt(s).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}),days=s=>Math.round((dt(s)-dt(today))/864e5);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+function st(r){
+ if(ok(r.closes)&&r.closes<today)return{k:3,t:nice(r.closes),n:'Closed'};
+ if(ok(r.opens)&&r.opens>today)return{k:1,t:ok(r.closes)?nice(r.closes):'Not confirmed',n:'Opens '+nice(r.opens)};
+ if(ok(r.closes)){const n=days(r.closes);return{k:0,t:nice(r.closes),n:n?`${n} day${n>1?'s':''} left`:'Closes today',s:n<31}}
+ return r.state==='open'?{k:0,t:'Not stated',n:'Listed as open'}:r.state==='closed'?{k:3,t:'Closed',n:'Watch for next round'}:{k:2,t:'Not confirmed',n:'Check official page'}}
+const W={yes:'Open to non-citizens',no:'Citizens or PR only',check:'Not confirmed'},au=r=>(r.country||'Australia')==='Australia',inC=r=>{const v=$('co').value;return!v||(v==='au'?au(r):v==='os'?!au(r):r.country===v)};
+function draw(){
+ const q=$('q').value.toLowerCase(),v=rows.map(r=>({...r,s:st(r)})).filter(r=>inC(r)&&(!$('ty').value||r.type===$('ty').value)&&(!$('wh').value||(r.intl||'check')===$('wh').value)&&($('sh').value==='all'||($('sh').value==='star'?stars.has(r.id):r.s.k<3))&&(!q||F.some(f=>String(r[f]||'').toLowerCase().includes(q)))).sort((a,b)=>a.s.k-b.s.k||String(ok(a.closes)?a.closes:'9').localeCompare(ok(b.closes)?b.closes:'9'));
+ $('rows').replaceChildren(...v.map(r=>{const t=el('tr'),d=el('td'),p=el('td'),w=el('td',W[r.intl]||W.check),m=el('td');w.dataset.l='Who can apply';
+  d.append(el('div',r.s.t,r.s.s?'soon':''),el('div',r.s.n,'soft'));
+  p.append(el('b',r.title),el('div',[r.org,r.city,au(r)?'':r.country].filter(Boolean).join(', ')),el('div',[r.type,r.pay].filter(Boolean).join('. ')+'.','soft'));if(r.note)p.append(el('div',r.note));
+  const l=el('div');if(/^https:\/\//.test(r.url||'')){const a=el('a','Official page');a.href=r.url;l.append(a)}l.append(el('span',ok(r.checked)?(days(r.checked)<-60?'  Needs rechecking, last seen ':'  Checked ')+nice(r.checked):'  Not yet checked','soft'));p.append(l);
+  const s=el('button',stars.has(r.id)?'Starred':'Star','t');s.setAttribute('aria-pressed',stars.has(r.id));s.onclick=()=>{stars.has(r.id)?stars.delete(r.id):stars.add(r.id);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}draw()};
+  const e=el('button','Edit','t own');e.onclick=()=>{$('add').open=true;for(const f of['eid',...F]){$(f).value=f==='eid'?r.id:r[f]||(f==='country'?'Australia':'');$(f).dispatchEvent(new Event('input',{bubbles:true}))}$('title').focus()};
+  const x=el('button','Delete','t own');x.onclick=async()=>{if(x.textContent==='Delete'){x.textContent='Confirm';return}try{await db.doc('listings/'+r.id).delete()}catch{$('msg').textContent='Could not delete. You may not have edit access.'}};
+  m.append(s,e,x);t.append(d,p,w,m);return t}));
+ $('list').hidden=!v.length;if(db)$('msg').textContent=v.length?`${v.length} listing${v.length>1?'s':''}`:rows.length?'No listings match these filters.':'No listings yet.';line()}
+function line(){const a=new Date(D.getFullYear(),D.getMonth(),1),z=new Date(D.getFullYear(),D.getMonth()+9,1),p=d=>Math.max(0,Math.min(100,(d-a)/(z-a)*100)),u=rows.filter(r=>inC(r)&&ok(r.closes)&&r.closes>=today&&dt(r.closes)<z).sort((x,y)=>x.closes.localeCompare(y.closes));
+ if(!u.length)return $('tl').replaceChildren(el('p','No confirmed dates in this selection.'));
+ const m=el('div',null,'mo');for(let i=0;i<9;i++)m.append(el('span',new Date(D.getFullYear(),D.getMonth()+i,1).toLocaleDateString('en-AU',{month:'short'})));
+ $('tl').replaceChildren(m,...u.map(r=>{const t=el('div',null,'tr'),g=el('div'),i=el('i'),s=p(dt(ok(r.opens)&&r.opens>today?r.opens:today));i.style.left=s+'%';i.style.width=p(dt(r.closes))-s+'%';g.append(i);t.append(el('span',`${nice(r.closes)}: ${r.title}, ${r.org}`),g);return t}))}
+for(const i of['q','co','ty','wh','sh'])$(i).addEventListener('input',draw);
+const clear=()=>{$('form').reset();$('eid').value=''};$('cancel').onclick=clear;
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(!/^https:\/\//.test($('url').value)){$('msg').textContent='The link must start with https://';$('url').focus();return}
+ if(!db){$('msg').textContent='Sign in to save listings.';return}
+ const d=Object.fromEntries(F.map(f=>[f,$(f).value.trim()])),id=$('eid').value||'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);$('save').disabled=true;
+ try{await db.doc('listings/'+id).set(d);clear();$('add').open=false;$('sh').value='all';$('co').value='';draw();$('msg').textContent='Saved.'}catch{$('msg').textContent='Could not save. You may not have edit access.'}$('save').disabled=false});
+(async()=>{const slow=setTimeout(()=>{$('msg').textContent='Listings are slow to load. Sign in if you have not.'},10000);
+ try{db=await store.use('db')}catch{}
+ if(!db){clearTimeout(slow);$('msg').textContent='Sign in to see the listings.';return}
+ db.collection('listings').onSnapshot(s=>{clearTimeout(slow);rows=s.docs.map(d=>({...d.data(),id:d.id}));for(const x of rows)if(!au(x)&&![...$('co').options].some(o=>o.value===x.country))$('co').add(new Option(x.country,x.country));draw()},()=>{clearTimeout(slow);$('msg').textContent='Listings could not load. Reopen the page to try again.'})})();
+}</script>
+</body></html>
