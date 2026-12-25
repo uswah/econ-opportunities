@@ -114,8 +114,8 @@ REFEREES
 Name, position, relationship to you, email. Ask before listing them.</pre>
 <button type="button" id="copy">Copy outline</button>
 <h3>Answering selection criteria</h3>
-<p>The Australian Public Service Commission suggests the STAR model: situation, task, action, result. (<a href="https://www.apsc.gov.au/working-aps/joining-aps/cracking-code/3-applying-aps-job-cracking-code">APSC guide</a>) Spend most of the words on what you did.</p>
-<table class="stack"><thead><tr><th>Part</th><th>Sample answer for "strong data analysis skills" (invented example)</th></tr></thead><tbody>
+<p>The Australian Public Service Commission suggests the STAR model: situation, task, action, result. (<a href="https://www.apsc.gov.au/working-aps/joining-aps/cracking-code/3-applying-aps-job-cracking-code">APSC guide</a>) Spend most of the words on what you did. This is an invented example for the criterion "strong data analysis skills".</p>
+<table class="stack"><thead><tr><th>Part</th><th>Example answer</th></tr></thead><tbody>
 <tr><td><strong>Situation</strong></td><td>My course project used a household survey with three waves.</td></tr>
 <tr><td><strong>Task</strong></td><td>I had to build one consistent panel and estimate a program's effect.</td></tr>
 <tr><td><strong>Action</strong></td><td>I wrote Stata scripts to merge the waves, checked unmatched households, and ran a fixed effects model.</td></tr>
@@ -137,6 +137,23 @@ Name, position, relationship to you, email. Ask before listing them.</pre>
 <li>Five tailored applications are usually better than twenty general ones.</li>
 </ul></section>
 <section id="sources"><h2>Sources</h2><p class="soft">Sites to search for new listings.</p><table class="stack"><thead><tr><th>Site</th><th>Useful for</th><th>Limits</th></tr></thead><tbody id="src"></tbody></table></section>
+<style>
+.f input,.f select,form input,form select,form textarea{font-size:16px;font-weight:400}
+.more summary{padding:10px 0}
+@media(max-width:700px){
+header{padding:20px 0 18px}h2{font-size:23px}section{padding-top:26px;scroll-margin-top:46px}.in{padding-inline:16px}
+nav{position:sticky;top:0;background:#fff;z-index:2}nav .in{flex-wrap:nowrap;gap:18px;overflow-x:auto}nav a{flex:none;font-size:15px;padding:12px 0}
+.f{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f label:first-child{grid-column:1/-1}
+#list tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0}
+#list td,#list td:first-child,#list td:nth-child(3),#list td:nth-child(4){width:auto}
+#list td:first-child{align-self:center}#list td:first-child div{display:inline;margin-right:8px}
+#list td:nth-child(4){grid-area:1/2;display:flex;gap:14px}#list td:nth-child(2),#list td:nth-child(3){grid-column:1/-1}
+.f select{padding-inline:4px}nav .in{gap:15px}
+.t{min-height:44px}#rows .ln a{display:inline-block;padding:10px 0}
+.mo{margin-left:0}.tr{grid-template-columns:minmax(0,1fr);gap:6px}
+pre{padding:12px;font-size:14px}
+}
+</style>
 </main>
 <footer class="in soft" style="padding-block:24px 40px;font-size:14px">Independent project, not run by any organisation listed. Confirm every date and rule on the official page. Guide checked 25 December 2026.</footer>
 <script src="listings.js"></script>
@@ -159,6 +176,8 @@ const S=[['Economic Society of Australia','https://esacentral.org.au/content/183
 ['INOMICS','https://inomics.com/tag/Melbourne','Economics only, worldwide','Few Australian results']];
 for(const s of S){const r=$('src').insertRow(),a=document.createElement('a');a.href=s[1];a.textContent=s[0];r.insertCell().append(a);r.insertCell().textContent=s[2];const c=r.insertCell();c.textContent=s[3];c.dataset.l='Limits'}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cv').textContent);$('copy').textContent='Copied'}catch{const g=getSelection();g.selectAllChildren($('cv'));$('copy').textContent='Selected, now copy it'}};
+const phone=matchMedia('(max-width:700px)');phone.addEventListener('change',()=>draw());
+for(const t of document.querySelectorAll('table.stack:not(#list)')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);if(h.length>2)for(const w of t.tBodies[0].rows)[...w.cells].forEach((c,i)=>{if(i&&!c.dataset.l)c.dataset.l=h[i]})}
 let db=null,rows=[],stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem('stars')||'[]'))}catch{}
 const D=new Date(),pad=n=>String(n).padStart(2,'0'),today=`${D.getFullYear()}-${pad(D.getMonth()+1)}-${pad(D.getDate())}`;
 const ok=s=>/^\d{4}-\d\d-\d\d$/.test(s||''),dt=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},nice=s=>dt(s).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}),days=s=>Math.round((dt(s)-dt(today))/864e5);
@@ -174,8 +193,8 @@ function draw(){
  const q=$('q').value.toLowerCase(),v=rows.map(r=>({...r,s:st(r)})).filter(r=>inC(r)&&(!$('ty').value||r.type===$('ty').value)&&(!$('wh').value||(r.intl||'check')===$('wh').value)&&($('sh').value==='all'||($('sh').value==='star'?stars.has(r.id):$('sh').value==='past'?r.s.k===3:r.s.k<3))&&(!q||F.some(f=>String(r[f]||'').toLowerCase().includes(q)))).sort((a,b)=>a.s.k-b.s.k||String(ok(a.closes)?a.closes:'9').localeCompare(ok(b.closes)?b.closes:'9'));
  $('rows').replaceChildren(...v.map(r=>{const t=el('tr'),d=el('td'),p=el('td'),w=el('td',W[r.intl]||W.check),m=el('td');w.dataset.l='Who can apply';
   d.append(el('div',r.s.t,r.s.s?'soon':''),el('div',r.s.n,'soft'));
-  p.append(el('b',r.title),el('div',[r.org,r.city,au(r)?'':r.country].filter(Boolean).join(', ')),el('div',[r.type,r.pay].filter(Boolean).join('. ')+'.','soft'));if(r.usual)p.append(el('div','Usual window: '+r.usual+'.'));if(r.note)p.append(el('div',r.note));
-  const l=el('div');if(/^https:\/\//.test(r.url||'')){const a=el('a',r.basis==='official'?'Official page':'Source page');a.href=r.url;l.append(a)}l.append(el('span',ok(r.checked)?(days(r.checked)<-60?'  Needs rechecking, last seen ':r.basis==='official'?'  Checked ':'  Not confirmed on an official page, seen ')+nice(r.checked):'  Not yet checked','soft'));if(r.s.k===3&&/^https:\/\//.test(r.url||'')){const o=el('a','Archived copies');o.href='https://web.archive.org/web/*/'+r.url;l.append(' ',o)}p.append(l);
+  p.append(el('b',r.title),el('div',[r.org,r.city,au(r)?'':r.country].filter(Boolean).join(', ')),el('div',[r.type,r.pay].filter(Boolean).join('. ')+'.','soft'));const n=[r.usual&&'Usual window: '+r.usual+'.',r.note].filter(Boolean).map(x=>el('div',x));if(n.length&&phone.matches){const o=el('details',null,'more');o.append(el('summary','Details'),...n);p.append(o)}else p.append(...n);
+  const l=el('div',null,'ln');if(/^https:\/\//.test(r.url||'')){const a=el('a',r.basis==='official'?'Official page':'Source page');a.href=r.url;l.append(a)}l.append(el('span',ok(r.checked)?(days(r.checked)<-60?'  Needs rechecking, last seen ':r.basis==='official'?'  Checked ':'  Not confirmed on an official page, seen ')+nice(r.checked):'  Not yet checked','soft'));if(r.s.k===3&&/^https:\/\//.test(r.url||'')){const o=el('a','Archived copies');o.href='https://web.archive.org/web/*/'+r.url;l.append(' ',o)}p.append(l);
   const s=el('button',stars.has(r.id)?'Starred':'Star','t');s.setAttribute('aria-pressed',stars.has(r.id));s.onclick=()=>{stars.has(r.id)?stars.delete(r.id):stars.add(r.id);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}draw()};
   const e=el('button','Edit','t own');e.onclick=()=>{$('add').open=true;for(const f of['eid',...F]){$(f).value=f==='eid'?r.id:r[f]||(f==='country'?'Australia':'');$(f).dispatchEvent(new Event('input',{bubbles:true}))}$('title').focus()};
   const x=el('button','Delete','t own');x.onclick=async()=>{if(x.textContent==='Delete'){x.textContent='Confirm';return}try{await db.doc('listings/'+r.id).delete()}catch{$('msg').textContent='Could not delete. You may not have edit access.'}};
