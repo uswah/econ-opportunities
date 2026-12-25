@@ -18,7 +18,7 @@ button{width:auto;cursor:pointer}button.main{background:var(--red);border-color:
 </style><meta name="description" content="Economics internships, research roles, PhD places, scholarships, conferences and grants. Australia first.">
 <style>.public #add,.public .own{display:none}body:not(.public) #suggest{display:none}</style></head><body>
 <style>header{background:var(--red);color:#fff;padding:30px 0 26px}h1{font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 8px}header p{margin:0}nav{border-bottom:1px solid var(--line)}nav .in{display:flex;flex-wrap:wrap;gap:0 26px}nav a{padding:11px 0;color:var(--ink);font-weight:600}</style>
-<header><div class="in"><h1>Econ opportunities Australia</h1><p>Internships, research roles, PhD places, fellowships, conferences and grants in economics. Australia first, with other countries added over time.</p></div></header>
+<header><div class="in"><h1>Econ opportunities Australia</h1><p>Internships, research roles, PhD places, fellowships, conferences and grants in economics. Australia first, with other countries added over time.</p><p id="upd" style="font-size:15px;margin-top:8px"></p></div></header>
 <nav aria-label="Sections"><div class="in"><a href="#listings">Listings</a><a href="#dates">Closing dates</a><a href="#apply">How to apply</a><a href="#sources">Sources</a></div></nav>
 <main class="in">
 <style>
@@ -36,7 +36,7 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1
 <label>Status<select id="sh"><option value="live">Open and upcoming</option><option value="star">Starred</option><option value="all">All, including closed</option></select></label>
 </div>
 <p id="msg" class="soft" role="status">Loading listings.</p>
-<table class="stack" id="list" hidden><thead><tr><th>Closing date</th><th>Position</th><th>Who can apply</th><th>Manage</th></tr></thead><tbody id="rows"></tbody></table>
+<table class="stack" id="list" hidden><thead><tr><th>Closing date</th><th>Position</th><th>Who can apply</th><th>Save</th></tr></thead><tbody id="rows"></tbody></table>
 <details id="add"><summary>Add a listing</summary><form id="form"><input type="hidden" id="eid">
 <label>Title<input id="title" required maxlength="140"></label><label>Organisation<input id="org" required maxlength="100"></label>
 <label>Type<select id="type"></select></label><label>Country<input id="country" required maxlength="50" value="Australia"></label><label>City<input id="city" maxlength="60"></label>
@@ -44,7 +44,7 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1
 <label>If no closing date<select id="state"><option value="watch">Not confirmed</option><option value="open">Listed as open</option><option value="closed">Closed</option></select></label>
 <label>Non-citizens can apply<select id="intl"><option value="check">Not confirmed</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Pay or stipend<input id="pay" maxlength="120"></label><label>Official link<input id="url" type="url" required placeholder="https://"></label>
-<label>Last checked on official page<input id="checked" type="date"></label>
+<label>Where the details came from<select id="basis"><option value="secondary">Another site</option><option value="official">Official page or advert</option></select></label><label>Last checked<input id="checked" type="date"></label>
 <label class="w">Notes<textarea id="note" rows="3" maxlength="600"></textarea></label>
 <div class="w"><button class="main" id="save">Save listing</button> <button type="button" id="cancel">Clear</button></div></form></details>
 <p id="suggest"><a href="https://github.com/uswah/econ-opportunities/issues/new?template=suggest-listing.yml">Suggest a listing or report an error</a> (needs a free GitHub account)</p></section>
@@ -141,7 +141,7 @@ Name, position, relationship to you, email. Ask before listing them.</pre>
 <script src="listings.js"></script>
 <script src="local.js"></script>
 <script>{
-const $=i=>document.getElementById(i),T=['Internship','Predoc or RA','PhD place','Scholarship','Graduate role','Postdoc','Conference','Grant'],F=['title','org','type','country','city','opens','closes','state','intl','pay','url','checked','note'];
+const $=i=>document.getElementById(i),T=['Internship','Predoc or RA','PhD place','Scholarship','Graduate role','Postdoc','Conference','Grant'],F=['title','org','type','country','city','opens','closes','state','intl','pay','url','basis','checked','note'];
 for(const t of T){$('ty').add(new Option(t,t));$('type').add(new Option(t,t))}
 const S=[['Economic Society of Australia','https://esacentral.org.au/content/1836/careers-resources-for-economists','Economist jobs and an internship list','PhD funding is spread across branch sites'],
 ['EconLaunch','https://econ-careers-portal.utopian-opera.workers.dev/','About 109 jobs, fellowships and grants worldwide','Operator not named, no conferences seen'],
@@ -167,11 +167,12 @@ function st(r){
  return r.state==='open'?{k:0,t:'Not stated',n:'Listed as open'}:r.state==='closed'?{k:3,t:'Closed',n:'Watch for next round'}:{k:2,t:'Not confirmed',n:'Check official page'}}
 const W={yes:'Open to non-citizens',no:'Citizens or PR only',check:'Not confirmed'},au=r=>(r.country||'Australia')==='Australia',inC=r=>{const v=$('co').value;return!v||(v==='au'?au(r):v==='os'?!au(r):r.country===v)};
 function draw(){
+ const c=rows.map(r=>r.checked).filter(ok).sort().pop();if(c)$('upd').textContent='Listings last updated '+nice(c)+'.';
  const q=$('q').value.toLowerCase(),v=rows.map(r=>({...r,s:st(r)})).filter(r=>inC(r)&&(!$('ty').value||r.type===$('ty').value)&&(!$('wh').value||(r.intl||'check')===$('wh').value)&&($('sh').value==='all'||($('sh').value==='star'?stars.has(r.id):r.s.k<3))&&(!q||F.some(f=>String(r[f]||'').toLowerCase().includes(q)))).sort((a,b)=>a.s.k-b.s.k||String(ok(a.closes)?a.closes:'9').localeCompare(ok(b.closes)?b.closes:'9'));
  $('rows').replaceChildren(...v.map(r=>{const t=el('tr'),d=el('td'),p=el('td'),w=el('td',W[r.intl]||W.check),m=el('td');w.dataset.l='Who can apply';
   d.append(el('div',r.s.t,r.s.s?'soon':''),el('div',r.s.n,'soft'));
   p.append(el('b',r.title),el('div',[r.org,r.city,au(r)?'':r.country].filter(Boolean).join(', ')),el('div',[r.type,r.pay].filter(Boolean).join('. ')+'.','soft'));if(r.note)p.append(el('div',r.note));
-  const l=el('div');if(/^https:\/\//.test(r.url||'')){const a=el('a','Official page');a.href=r.url;l.append(a)}l.append(el('span',ok(r.checked)?(days(r.checked)<-60?'  Needs rechecking, last seen ':'  Checked ')+nice(r.checked):'  Not yet checked','soft'));p.append(l);
+  const l=el('div');if(/^https:\/\//.test(r.url||'')){const a=el('a',r.basis==='official'?'Official page':'Source page');a.href=r.url;l.append(a)}l.append(el('span',ok(r.checked)?(days(r.checked)<-60?'  Needs rechecking, last seen ':r.basis==='official'?'  Checked ':'  Not confirmed on an official page, seen ')+nice(r.checked):'  Not yet checked','soft'));p.append(l);
   const s=el('button',stars.has(r.id)?'Starred':'Star','t');s.setAttribute('aria-pressed',stars.has(r.id));s.onclick=()=>{stars.has(r.id)?stars.delete(r.id):stars.add(r.id);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}draw()};
   const e=el('button','Edit','t own');e.onclick=()=>{$('add').open=true;for(const f of['eid',...F]){$(f).value=f==='eid'?r.id:r[f]||(f==='country'?'Australia':'');$(f).dispatchEvent(new Event('input',{bubbles:true}))}$('title').focus()};
   const x=el('button','Delete','t own');x.onclick=async()=>{if(x.textContent==='Delete'){x.textContent='Confirm';return}try{await db.doc('listings/'+r.id).delete()}catch{$('msg').textContent='Could not delete. You may not have edit access.'}};

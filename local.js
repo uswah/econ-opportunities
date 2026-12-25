@@ -32,7 +32,7 @@ addEventListener("DOMContentLoaded", () => {
   save.textContent = "Save listings file";
   undo.textContent = "Undo my changes";
   save.onclick = () => {
-    const text = "// One entry per listing. Dates are YYYY-MM-DD or empty. intl: yes, no, check. state: open, watch, closed.\nwindow.LISTINGS = [\n"
+    const text = "// One entry per listing. Dates are YYYY-MM-DD or empty. intl: yes, no, check. state: open, watch, closed. basis: official, secondary.\nwindow.LISTINGS = [\n"
       + all().map(r => "  " + JSON.stringify(r).replace(/</g, "\\u003c")).join(",\n") + "\n];\n";
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
