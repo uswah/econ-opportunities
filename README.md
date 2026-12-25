@@ -16,6 +16,7 @@ Double-click `index.html`. It needs no installation and no server.
 |---|---|
 | `index.html` | The page and the application guide |
 | `listings.js` | All listings, one per line |
+| `tools/` | Error check and weekly page check |
 | `local.js` | Allows editing on your computer, read only on the website |
 | `FEEDBACK.md` | Questions for reviewers |
 
@@ -37,6 +38,17 @@ You can also edit `listings.js` in a text editor.
 You can also open `listings.js` on GitHub and select the pencil icon to edit it there.
 
 Everything in this repository is public. Do not add private notes or application plans.
+
+## Automatic checks
+
+- **Every change:** `check_listings.py` looks for missing fields, wrong dates, bad links and duplicates. A red cross beside a commit means a mistake was found.
+- **Every Monday:** `watch_pages.py` visits the official pages and compares their dates with the last visit. It lists changes in an issue called "Weekly page check". It never edits a listing.
+
+To run the weekly check now, open **Actions**, choose **Weekly page check**, then **Run workflow**.
+
+## Past listings
+
+Do not delete a listing when it closes. Set it to closed and fill in the usual window. When the next round opens, update the same entry.
 
 ## Rules for listings
 
