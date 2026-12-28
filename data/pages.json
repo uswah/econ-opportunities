@@ -1,20 +1,17 @@
 {
- "last_run": "2026-12-25",
+ "last_run": "2026-12-28",
  "pages": {
   "https://ajle.org/index.php/ajle_home": {
-   "lines": [
-    "The 35th Australian Labour Market Research Workshop 2027 15-16 February 2027. Registrations now open.",
-    "The annual ALMRW is to be held at Jobs and skills Australia in Canberra on Mon 15 and Tues 16 February 2027. Registrations are now open. Don't miss an opportunity to participate in this important Work"
-   ],
+   "lines": [],
    "failed": 0
   },
   "https://catchthatscholarship.com/blog/australia-masters-scholarships-international-students/": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://content.apsjobs.gov.au/career-pathways/graduate-programs/economist-stream": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://crawford.anu.edu.au/indonesia-project/news/ruth-daroesman-graduate-study-grant-open": {
    "lines": [],
@@ -37,7 +34,7 @@
   },
   "https://datanalytics.worldbank.org/dime-recruitment/": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://e61.in/careers/": {
    "lines": [],
@@ -45,7 +42,7 @@
   },
   "https://econ.uzh.ch/en/study/predoc/admission.html": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://esacentral.org.au/event/67318/ace-2027": {
    "lines": [],
@@ -61,7 +58,7 @@
   },
   "https://fbe.unimelb.edu.au/conferences/21st-international-symposium-on-econometric-theory-and-methods": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://grad.uchicago.edu/fellowship/weiss-fund-for-research-in-development-economics-travel-and-piloting-grants/": {
    "lines": [
@@ -100,13 +97,15 @@
    ],
    "failed": 0
   },
-  "https://qpc.qld.gov.au/about/careers/qpc-internship/": {
-   "lines": null,
-   "failed": 1
+  "https://qpc.qld.gov.au/": {
+   "lines": [
+    "The QPC invites all interested parties to make a submission or comment on the Interim Report. Submissions close 14 January 2027."
+   ],
+   "failed": 0
   },
   "https://researchdegrees.uwa.edu.au/scholarships/1vxz50/ken-clements-phd-scholarship": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp": {
    "lines": [
@@ -138,7 +137,7 @@
   },
   "https://study.unimelb.edu.au/find/courses/graduate/doctoral-program-in-economics/how-to-apply/": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://tinbergen.nl/admissions": {
    "lines": [
@@ -199,15 +198,15 @@
   },
   "https://www.accc.gov.au/about-us/careers/graduate-opportunities": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.adb.org/work-with-us/careers/internship-program": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.aemc.gov.au/careers/economics-intern": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.eur.nl/en/ese/working/phd-vacancies": {
    "lines": [
@@ -218,18 +217,10 @@
   },
   "https://www.globaladmissions.com/scholarships/country/australia": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.globalsouthopportunities.com/2026/11/03/wider-2/": {
-   "lines": [
-    "Friday, December 25 2026",
-    "GSO Plug 3 Send an email November 3, 2026",
-    "Application deadline: 22 November 2026",
-    "Eligible candidates are encouraged to review the available positions and submit their applications before 22 November 2026.",
-    "Apply for the 2026 Talent Scout Internship in Nigeria: Earn $200 Monthly plus a $500 Hiring bonus through This 3-Month Remote Internship. Deadline: 9 November 2026.",
-    "UIDAI Technology Centre Internship Programme 2026: Applications Open in Bengaluru, India – Apply Before 4 January 2027",
-    "40 Fully Funded AI for Science Master’s Scholarships at AIMS South Africa 2027/2028 – Apply Before 8 March 2027"
-   ],
+   "lines": [],
    "failed": 0
   },
   "https://www.heysuccess.com/opportunity/UNU-WIDER-PhD-Internship-4839": {
@@ -243,11 +234,11 @@
   },
   "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.oxfam.org.au/get-involved/volunteer-with-us/internship-vacancies/": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.pc.gov.au/careers/internships/": {
    "lines": [],
@@ -259,7 +250,7 @@
   },
   "https://www.povertyactionlab.org/careers/research-associate-project-development-quantitative-j-pal-southeast-asia-job-105333": {
    "lines": null,
-   "failed": 1
+   "failed": 2
   },
   "https://www.rba.gov.au/careers/careers-at-the-rba/students-and-graduates/economic-and-policy-summer-intern-program.html": {
    "lines": [
