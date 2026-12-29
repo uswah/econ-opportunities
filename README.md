@@ -46,6 +46,8 @@ Everything in this repository is public. Do not add private notes or application
 
 - **Every update:** `python3 tools/check_listings.py --against OLD_FILE` stops an update that deletes listings, changes more than 25 at once, or changes a date without a new checked date.
 
+- **Finding new pages:** `data/sources.json` lists organisations whose jobs, scholarship or events pages are searched in turn, with the date last checked. Add a line to have a new organisation included.
+
 To run the weekly check now, open **Actions**, choose **Weekly page check**, then **Run workflow**.
 
 ## Past listings
