@@ -18,7 +18,9 @@ from listings import ROOT, load
 STORE = ROOT / "data" / "pages.json"
 AGENT = "econ-opportunities-check/1.0 (+https://github.com/uswah/econ-opportunities)"
 # Boards that change all the time. Check these by hand.
-BOARDS = {"www.predoc.org", "econjobmarket.org", "idea.devecon.org", "www.jobs.ac.uk", "cepr.org"}
+BOARDS = {"www.predoc.org", "econjobmarket.org", "idea.devecon.org", "www.jobs.ac.uk", "cepr.org",
+          "www.globalsouthopportunities.com", "www.heysuccess.com", "www.scholars4dev.com", "pforphd.com",
+          "catchthatscholarship.com", "www.globaladmissions.com", "universityresearcher.com"}
 RECHECK_DAYS = 60
 TITLE = "Weekly page check"
 

@@ -1,4 +1,7 @@
-"""Check listings.js for mistakes. Exits with an error if any are found."""
+"""Check listings.js for mistakes. Exits with an error if any are found.
+
+With --against OLD_FILE, also check that an update did not remove listings or change too much at once.
+"""
 import sys
 from datetime import date, timedelta
 from listings import load
@@ -46,11 +49,33 @@ def check(rows, today):
     return errors
 
 
+def compare(rows, old, limit=25):
+    errors = []
+    new = {row["id"]: row for row in rows}
+    before = {row["id"]: row for row in old}
+    for gone in before.keys() - new.keys():
+        errors.append(f"{gone}: was removed. Set it to closed instead of deleting it")
+    changed = [i for i in new if new[i] != before.get(i)]
+    if len(changed) > limit:
+        errors.append(f"{len(changed)} listings changed at once, the limit is {limit}. A person should review this update")
+    for i in changed:
+        was = before.get(i)
+        if was and new[i].get("checked", "") < was.get("checked", ""):
+            errors.append(f"{i}: checked date went backwards")
+        if was and any(new[i].get(f) != was.get(f) for f in ("opens", "closes", "state", "intl")) and new[i].get("checked") == was.get("checked"):
+            errors.append(f"{i}: dates or eligibility changed, but the checked date did not")
+        if not was and not new[i].get("checked"):
+            errors.append(f"{i}: new listing without a checked date")
+    return errors
+
+
 if __name__ == "__main__":
     try:
         listings = load()
     except ValueError as problem:
         sys.exit(f"listings.js cannot be read. Look for a missing comma or quote mark.\n{problem}")
     found = check(listings, date.today())
+    if len(sys.argv) == 3 and sys.argv[1] == "--against":
+        found += compare(listings, load(sys.argv[2]))
     print("\n".join(found) or f"{len(listings)} listings, no mistakes found")
     sys.exit(1 if found else 0)

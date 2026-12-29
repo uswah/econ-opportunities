@@ -44,6 +44,8 @@ Everything in this repository is public. Do not add private notes or application
 - **Every change:** `check_listings.py` looks for missing fields, wrong dates, bad links and duplicates. A red cross beside a commit means a mistake was found.
 - **Every Monday:** `watch_pages.py` visits the official pages and compares their dates with the last visit. It lists changes in an issue called "Weekly page check". It never edits a listing.
 
+- **Every update:** `python3 tools/check_listings.py --against OLD_FILE` stops an update that deletes listings, changes more than 25 at once, or changes a date without a new checked date.
+
 To run the weekly check now, open **Actions**, choose **Weekly page check**, then **Run workflow**.
 
 ## Past listings
